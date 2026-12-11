@@ -1,3 +1,69 @@
+## 0.23.3
+
+- **`doctor` and `verify` say why a bare `"."` or `"./"` in `files` loses
+  files.** Both entries read as "everything in the folder" but are not: `"."`
+  matches nothing in npm 8 through 11, and `"./"` matches nothing in npm 8
+  (the npm of Node 18) and only means everything from npm 9 on. `doctor` used
+  to say only that `client.js` will not ship; it now adds the reason and the
+  fix (list the files, or use `"**/*"`). `verify` prints the same reason at
+  the pack stage, which is where a Node 18 user meets it. No check changes its
+  verdict and no exit code changes.
+- **`verify` names files that look like they were not meant to ship.** A
+  `files` list that ships `test/` or `.github/` still installs, so `doctor`
+  cannot fail it. After the `ok` line `verify` prints one non-blocking line on
+  stderr: `! also packed: … — if these are not meant to ship, remove them from
+  "files" in package.json`. `docs/` is not named, because many packages ship
+  it on purpose.
+- **`verify` says when it stopped before trying the bundle.** Running it
+  before `npm install` reported "the installed bundle does not mount", which
+  sends the reader to the bundle, when the testkit could not find jsdom. That
+  error is now reported as "the bundle was not tried", and the install hint
+  names the plugin folder the way the terminal sees it: no path when the
+  plugin folder is the working directory, a relative path when that stays
+  inside it, otherwise the absolute path. Exit code, stage and `check` name
+  are unchanged.
+- **Both READMEs say how to find the plugin in Discover and link to a new
+  tutorial.** A new section gives the URL of the market index this toolkit is
+  listed in, because the **Discover** tab ships with no index. The from-zero
+  tutorial lives in the repository (it is not part of the npm package) and is
+  written in Chinese; it follows `0.23.3` and covers the install pitfalls met
+  while shipping 0.23.1 and 0.23.2.
+
+## 0.23.2
+
+- **`verify` mounts a React 18.3.1 production build again (Issue #274).**
+  React 18's production build keeps `React.act` as a function that throws, so
+  the mount treated it as usable and `NODE_ENV=production dsh-plugin verify .`
+  failed with `act(...) is not supported in production builds of React`.
+  The testkit now detects that exact stub and uses the existing `setImmediate`
+  fallback; other act errors are rethrown. A regression test installs React
+  18.3.1 in production and mounts the client bundle.
+- **The README gets from `init` to `verify` without a dead end.** The first
+  screen now shows `cd my-panel` and `npm install` before `verify .`.
+- **The tarball no longer ships test fixtures or the internal audit.** The six
+  files under `fixtures/` and `docs/ecosystem-audit-2026-11-03.txt` are removed
+  from `package.json`'s `files`; tests still read the checkout fixtures.
+- **The test matrix runs the current Node LTS lines too.** `ci.yml` covered
+  Node 18, 20 and 22 only, while `engines` accepts every Node above 18, so the
+  LTS releases users actually run were never exercised. The matrix now adds
+  Node 24 and 26; the support range itself is unchanged by this commit.
+
+## 0.23.1
+
+- **`mountClient` returns with the fetched value on screen under a production
+  React build.** Development React exports `act`, which flushes the panel's
+  effects and their fetches before the mount returns; production builds have no
+  `act`, and the three zero-delay timers the testkit waited on do not guarantee
+  that React's scheduler has committed the update. `panel.text()` could then
+  read the loading placeholder (`Score …` instead of `Score 71`) — a race that
+  Node 24.15.0 loses far more often than Node 20.18.0 or 23.4.0. The mount and
+  the interaction helpers now yield through `setImmediate` — the callback
+  Node's React scheduler uses — so the commit lands before the mount returns;
+  development still goes through `act`, and callers see the same API.
+  `test/fixtures/production-mount.mjs` pins the production path by collapsing
+  zero-delay timers to microtasks, so a mount that only waits on a timer fails
+  every time.
+
 ## 0.23.0
 
 - **The malformed-`dsh.profile.bundles` verdict is pinned at the

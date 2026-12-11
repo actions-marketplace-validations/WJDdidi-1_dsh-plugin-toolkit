@@ -14,9 +14,13 @@ Everything a [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
 
 ```sh
 npx dsh-plugin-toolkit@latest init ./my-panel --name my-panel   # a plugin that already passes the checks
+cd my-panel
+npm install                                                      # the scaffold's dev dependencies
 npx dsh-plugin-toolkit@latest verify .                          # pack it, install the tarball, mount the panel
 npx dsh-plugin-toolkit@latest release --pr --merge              # tag, wait for npm, update the index, open and merge the PR
 ```
+
+Want the full walkthrough? Read [From zero to a DSH plugin](https://github.com/WJDdidi-1/dsh-plugin-toolkit/blob/main/docs/from-zero-to-a-dsh-plugin.md) (Chinese).
 
 ## The panel
 
@@ -674,9 +678,10 @@ $ npm run benchmark
 ```
 
 (`node scripts/benchmark-audit.mjs` runs the same harness without npm's banner.)
-The tarball ships both that script and the list it reads, so the command runs in
-a checkout and in an installed copy. The test suite packs the package, installs
-the tarball into a temp directory and runs the documented command there;
+The tarball ships that script, and the eight repositories are built into it, so
+the command runs in a checkout and in an installed copy. The test suite packs
+the package, installs the tarball into a temp directory and runs the documented
+command there;
 [`docs/benchmark-tarball.md`](https://github.com/WJDdidi-1/dsh-plugin-toolkit/blob/main/docs/benchmark-tarball.md)
 records the packaging gap this closes.
 
@@ -1203,6 +1208,21 @@ tagged plugin-v0.4.0, npm served my-plugin@0.4.0 after 92s
 updated /Users/me/market-repo/market/index.json on market/0.4.0
 merged
 ```
+
+### Letting readers find the plugin in Discover
+
+The **Discover** tab on the Plugins page ships with no index: each reader adds
+the URL of a market index themselves. It is experimental and off by default —
+first turn on **Custom plugin indexes** under **Plugins → Experimental
+plugins** (the label in DSH 0.2.2). This toolkit is listed in the index below;
+add that URL in Discover. It is the raw address of the market index that
+`release` keeps up to date (`market/index.json`):
+
+```
+https://raw.githubusercontent.com/WJDdidi-1/ai-context-doctor/main/market/index.json
+```
+
+The file is the same one `release` writes; nothing in the release flow changes.
 
 ## Exit codes
 

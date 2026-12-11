@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-toolkit",
-  "version": "0.23.0",
+  "version": "0.23.3",
   "description": "Preflight, release and test DeepSeek Harness plugins: check a folder or any GitHub repository, wait for npm to actually serve the version, and keep the market index honest.",
   "type": "module",
   "bin": {
@@ -25,14 +25,14 @@
     "CHANGELOG.md",
     "docs/badge.svg",
     "docs/card.png",
-    "docs/ecosystem-audit-2026-11-03.txt",
+    "examples/__snapshots__/panel.html",
     "examples/aria.mjs",
     "examples/baseline.mjs",
     "examples/compatibility-sample/",
+    "examples/demo-client.js",
+    "examples/fetching-client.js",
     "examples/mount-a-bundle.mjs",
     "examples/route-stubs.mjs",
-    "fixtures/client-bundle/",
-    "fixtures/fetching-bundle/",
     "scripts/benchmark-audit.mjs",
     "scripts/compatibility-sample.mjs",
     "scripts/preview.mjs"

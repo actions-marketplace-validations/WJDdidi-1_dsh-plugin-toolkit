@@ -49,7 +49,7 @@ test('the installed tarball runs the benchmark the README cites', () => {
     `node ${scriptPath}`,
     `package.json runs \`${manifest.scripts?.[scriptName]}\`, but the README names \`node ${scriptPath}\``,
   );
-  const listPath = relativeToRoot(BENCHMARK_LIST);
+  const listLabel = BENCHMARK_LIST;
 
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-benchmark-tarball-'));
   try {
@@ -61,7 +61,6 @@ test('the installed tarball runs the benchmark the README cites', () => {
     const [document] = packed;
     const shipped = new Set(document.files.map((entry) => entry.path));
     assert.ok(shipped.has(scriptPath), `the tarball does not ship ${scriptPath}, so \`${documentedCommand}\` cannot run`);
-    assert.ok(shipped.has(listPath), `the tarball does not ship ${listPath}, the list the benchmark reads`);
 
     const prefix = path.join(scratch, 'install');
     // `--omit=peer` keeps the guard offline: the benchmark only needs lib/, and
@@ -78,13 +77,9 @@ test('the installed tarball runs the benchmark the README cites', () => {
       encoding: 'utf8',
       stdio: ['ignore', 'pipe', 'pipe'],
     });
-    // The benchmark prints the path it read through `path.relative`, which uses
-    // backslashes on Windows; compare after normalising so the assertion is about
-    // "it read the shipped list", not about the separator of the day.
-    const flat = output.split('\\').join('/');
     assert.ok(
-      flat.includes(`benchmark: ${BENCHMARK_LIMIT} repositories from ${listPath}`),
-      `\`${documentedCommand}\` in the installed tarball did not read ${listPath}:\n${output}`,
+      output.includes(`benchmark: ${BENCHMARK_LIMIT} repositories from ${listLabel}`),
+      `\`${documentedCommand}\` in the installed tarball did not use the built-in list:\n${output}`,
     );
     assert.match(output, new RegExp(`after\\s+--jobs ${DEFAULT_JOBS}\\b`, 'u'));
     assert.doesNotMatch(output, /MODULE_NOT_FOUND|ENOENT/u);

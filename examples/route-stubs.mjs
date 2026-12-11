@@ -18,7 +18,7 @@ const stub = createFetch({
 });
 
 const panel = await mountClient({
-  file: path.join(ROOT, 'fixtures/fetching-bundle/client.js'),
+  file: path.join(ROOT, 'examples/fetching-client.js'),
   resolveFrom: ROOT,
   fetch: stub,
 });

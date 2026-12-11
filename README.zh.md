@@ -8,9 +8,13 @@
 
 ```sh
 npx dsh-plugin-toolkit@latest init ./my-panel --name my-panel   # 生成一个已经能通过检查的插件
+cd my-panel
+npm install                                                      # 安装脚手架的开发依赖
 npx dsh-plugin-toolkit@latest verify .                          # 打包、安装 tarball、真的把面板挂起来
 npx dsh-plugin-toolkit@latest release --pr --merge              # 打 tag、等 npm、更新索引、开 PR 并合并
 ```
+
+想从零走一遍？看[从零做一个 DSH 插件](https://github.com/WJDdidi-1/dsh-plugin-toolkit/blob/main/docs/from-zero-to-a-dsh-plugin.md)。
 
 ## 面板
 
@@ -199,6 +203,16 @@ npx dsh-plugin-toolkit@latest dev ./my-plugin --host http://127.0.0.1:54133
 6. 从 raw URL 复核线上索引确实变了。
 
 索引在别人的仓库里时用 `--market <dir>`，它会对着那个目录做第 4–6 步。
+
+### 让读者在 Discover 里找到你的插件
+
+**Plugins** 页的 **Discover** 标签不自带索引：每个读者自己添加一个市场索引的 URL。它是实验性功能，默认关闭——先在 **Plugins → Experimental plugins** 里打开 **Custom plugin indexes**（DSH 0.2.2 的叫法）。本工具登记在下面这个索引里，把这个 URL 加进 Discover 即可。它就是 `release` 一直维护的那份市场索引（`market/index.json`）的 raw 地址：
+
+```
+https://raw.githubusercontent.com/WJDdidi-1/ai-context-doctor/main/market/index.json
+```
+
+文件还是 `release` 写的那一份，发布流程不变。
 
 ## 还没有的
 

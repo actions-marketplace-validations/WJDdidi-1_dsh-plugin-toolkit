@@ -15,6 +15,7 @@ import {
   BENCHMARK_LATENCY_MS,
   BENCHMARK_LIMIT,
   BENCHMARK_LIST,
+  BENCHMARK_TARGETS,
   formatBenchmark,
   runBenchmark,
 } from '../lib/benchmark.mjs';
@@ -27,7 +28,7 @@ function positive(name, value) {
 }
 
 const options = {
-  list: BENCHMARK_LIST,
+  list: BENCHMARK_TARGETS,
   limit: BENCHMARK_LIMIT,
   latencyMs: BENCHMARK_LATENCY_MS,
   jobs: DEFAULT_JOBS,
@@ -39,7 +40,7 @@ for (let index = 0; index < argv.length; index += 1) {
   if (flag === '--help' || flag === '-h') {
     console.log(`usage: node scripts/benchmark-audit.mjs [--list <file>] [--limit <n>] [--latency <ms>] [--jobs <n>]
 
-  --list <file>     owner/repo list, default ${BENCHMARK_LIST}
+  --list <file>     owner/repo list, default ${BENCHMARK_LIST} (built-in eight)
   --limit <n>       first n entries, default ${BENCHMARK_LIMIT}
   --latency <ms>    delay every fake API response, default ${BENCHMARK_LATENCY_MS}
   --jobs <n>        after width, default ${DEFAULT_JOBS} (the audit default)`);

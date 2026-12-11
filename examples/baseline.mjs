@@ -13,14 +13,14 @@ import { expectSnapshot, mountClient } from 'dsh-plugin-toolkit/testkit';
 // cwd: the same command has to work in a checkout and in an installed package.
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const panel = await mountClient({
-  file: path.join(ROOT, 'fixtures/client-bundle/client.js'),
+  file: path.join(ROOT, 'examples/demo-client.js'),
   resolveFrom: ROOT,
   copy: { demo: { title: 'Demo' } },
 });
 
 const result = expectSnapshot(
   panel.html(),
-  path.join(ROOT, 'fixtures/client-bundle/__snapshots__'),
+  path.join(ROOT, 'examples/__snapshots__'),
   'panel',
 );
 console.log(`baseline: ${result.status}`);

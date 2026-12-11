@@ -11,6 +11,12 @@
     "node 18 on macos-15-intel",
     "node 20 on macos-15-intel",
     "node 22 on macos-15-intel",
+    "node 24 on ubuntu-latest",
+    "node 26 on ubuntu-latest",
+    "node 24 on windows-latest",
+    "node 26 on windows-latest",
+    "node 24 on macos-15-intel",
+    "node 26 on macos-15-intel",
     "the tool on a real plugin"
   ],
   "_optional": "node 22 on macos-latest (arm64) is not required: GitHub frequently has no arm64 runner for it. The arm64 job listens to it directly and 'arm64 job did not hide a test failure' is required instead.",

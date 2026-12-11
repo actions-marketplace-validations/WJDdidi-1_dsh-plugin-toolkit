@@ -129,7 +129,7 @@ test('the benchmark script honors --latency instead of silently using the defaul
   }).split('\\').join('/');
   assert.match(
     output,
-    /benchmark: 1 repositories from .*ecosystem-audit-2026-11-03\.txt, 1 ms per API request/u,
+    /benchmark: 1 repositories from (?:.*ecosystem-audit-2026-11-03\.txt|\(built-in list[^)]*\)), 1 ms per API request/u,
     '--latency was parsed but not passed to the measured run',
   );
   assert.match(output, /max in flight 1 before, 1 after/u);

@@ -628,6 +628,26 @@ points at. Keep `package.json` out of the list — npm includes it automatically
 and run `verify` after changing it, because a listed path that does not exist is
 not caught by this check.
 
+Two entries read as "everything in the folder" and are not. `"."` matches
+nothing in npm 8 through 11, and `"./"` matches nothing in npm 8, the npm of
+Node 18; either one leaves the tarball with only the files npm always includes.
+When the list holds one of them, the missing-file line ends with the reason:
+
+```text
+  ✗ files list: files does not ship client.js, cordis.patch.yml, which package.json points at, so the installed plugin would be missing its own code; "." on its own matches nothing in npm 8 through 11, so list the files explicitly or use "**/*"
+```
+
+The other direction is silent here. `doctor` reads the repository and cannot
+see that the list also ships `test/`, `.github/` or an internal document, and
+such a package still installs fine. `verify` packs the tarball for real and
+prints one notice for the packed paths that never belong in a published plugin:
+
+```text
+  ! also packed: test/panel.test.mjs — if these are not meant to ship, remove them from "files" in package.json
+```
+
+It is a notice and not a failure, so it does not change the exit code.
+
 ## Also checked
 
 `doctor` runs two more checks. They are included here so that every line it
